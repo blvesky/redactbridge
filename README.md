@@ -62,7 +62,7 @@ performance:
 
 | Function | InferenceMode | Model | Why this side of the bridge |
 |---|---|---|---|
-| Sensitive-field extraction + redaction | `ONLY_ON_DEVICE` | Gemini Nano 4 (on-device) | Raw notes are personal data; they must never leave the device. The rules engine runs this step locally and cross-checks the model. |
+| Sensitive-field extraction + redaction | `ONLY_ON_DEVICE` | Deterministic rules engine (on-device) | Raw notes are personal data; they must never leave the device. The rules engine runs this step locally and cross-checks the model. |
 | Redaction double-check (single-turn) | `ONLY_ON_DEVICE` | Gemini Nano 4 (on-device) | Reviewing case material is device work by design; never routed to the cloud. |
 | Case brief + referral plan | `ONLY_IN_CLOUD` | gemini-3.5-flash (free tier) | Input is already redacted; needs long-text reasoning. |
 | Document polish / rewrite | `PREFER_IN_CLOUD` | gemini-3.5-flash-lite | Input is redacted; cloud preferred, device fallback acceptable. |
